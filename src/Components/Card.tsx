@@ -37,7 +37,7 @@ function getYouTubeEmbedLink(url: string): string {
 export function Card({ id, title, link, tags, type, onDelete }: CardProps) {
 
   useEffect(() => {
-    // Ensure Twitter embeds are rendered after component mounts
+    
     // @ts-ignore
     if (window.twttr && window.twttr.widgets) {
       window.twttr.widgets.load();
