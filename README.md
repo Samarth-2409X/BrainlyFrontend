@@ -4,6 +4,14 @@ A modern React-based frontend for the Second Brain application — a personal kn
 
 ---
 
+---
+
+## 📸 Screenshots
+
+![Dashboard](screenshots/Dashboard.png)
+
+---
+
 ## 🚀 Features
 
 * 🔐 User Authentication (Signup / Signin)
@@ -74,12 +82,6 @@ npm run dev
 
 👉 This frontend works with the backend:
 [Second Brain Backend](https://github.com/Samarth-2409X/BrainlyBackend)
-
----
-
-## 📸 Screenshots
-
-![Dashboard](screenshots/Dashboard.png)
 
 ---
 
