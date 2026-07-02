@@ -79,7 +79,7 @@ npm run dev
 
 ## 📸 Screenshots
 
-(Add your UI screenshots here)
+![Dashboard](screenshots/Dashboard.png)
 
 ---
 
