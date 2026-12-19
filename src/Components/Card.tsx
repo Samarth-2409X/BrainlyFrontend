@@ -38,8 +38,7 @@ export function Card({ id, title, link, tags, type, onDelete }: CardProps) {
 
   useEffect(() => {
     
-    // @ts-ignore
-    if (window.twttr && window.twttr.widgets) {
+    if (window.twttr?.widgets) {
       window.twttr.widgets.load();
     }
   }, [link]);
@@ -48,7 +47,7 @@ export function Card({ id, title, link, tags, type, onDelete }: CardProps) {
     try {
       await axios.delete(`${BACKEND_URL}/api/v1/content`, {
         headers: {
-          Authorization: localStorage.getItem("token"),
+          Authorization: localStorage.getItem("token") || "",
         },
         data: { ContentId: id },
       });
@@ -74,12 +73,14 @@ export function Card({ id, title, link, tags, type, onDelete }: CardProps) {
             </a>
             <span className="font-medium">{title}</span>
           </div>
-          <div
-            className="text-gray-500 cursor-pointer"
-            onClick={handleDelete}
-          >
-            <DeleteIcon />
-          </div>
+          {onDelete && (
+            <div
+              className="text-gray-500 cursor-pointer"
+              onClick={handleDelete}
+            >
+              <DeleteIcon />
+            </div>
+          )}
         </div>
 
         <div className="pt-3">

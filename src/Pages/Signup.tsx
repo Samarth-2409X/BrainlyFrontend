@@ -31,9 +31,8 @@ export function Signup() {
       setSuccessMessage("Account created successfully! Redirecting...");
       setTimeout(() => navigate("/signin"), 1500); 
 
-    } catch (error: any) {
-      
-      if (error.response && error.response.status === 411) {
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 411) {
         setErrorMessage("User already exists. Please sign in.");
       } else {
         setErrorMessage("Something went wrong. Please try again.");
@@ -43,15 +42,14 @@ export function Signup() {
 
   return (<>
     <div className=" p-2 bg-gradient-to-r from-purple-50 to-purple-100 ">
-      <a href="/">
+      <Link to="/">
       <Button
-            onClick={handleSignup}
             loding={false}
             variant="Primary"
             text="Back"
             fullWidth={false}
           />
-          </a>
+          </Link>
         </div>
     <div className="h-screen w-screen bg-gradient-to-r from-purple-50 to-purple-100 flex justify-center items-center">
       
@@ -72,7 +70,7 @@ export function Signup() {
 
         <div>
           <Input referance={usernameRef} placeholder="Username" />
-          <Input referance={passwordRef} placeholder="Password" />
+          <Input referance={passwordRef} placeholder="Password" type="password" />
         </div>
 
         

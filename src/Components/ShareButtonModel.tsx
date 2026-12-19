@@ -7,24 +7,25 @@ import { CopyIcon } from "../Icons/CopyIcon";
 interface ShareModalProps {
   isOpen: boolean;
   onClose: () => void;
+  itemCount?: number;
 }
 
-export function ShareModal({ isOpen, onClose }: ShareModalProps) {
+export function ShareModal({ isOpen, onClose, itemCount }: ShareModalProps) {
   if (!isOpen) return null;
 
   const handleShare = async () => {
     try {
-      const response = await axios.post(
+      const response = await axios.post<{ hash: string }>(
         `${BACKEND_URL}/api/v1/brain/share`,
         { share: true },
         {
           headers: {
-            Authorization: localStorage.getItem("token"),
+            Authorization: localStorage.getItem("token") || "",
           },
         }
       );
 
-      const shareUrl = `http://localhost:5173/share/${response.data.hash}`;
+      const shareUrl = `${window.location.origin}/share/${response.data.hash}`;
 
       
       await navigator.clipboard.writeText(shareUrl);
@@ -78,7 +79,9 @@ export function ShareModal({ isOpen, onClose }: ShareModalProps) {
 
         
         <p className="mt-3 text-center text-xs text-gray-500">
-          3 items will be shared
+          {itemCount !== undefined
+            ? `${itemCount} ${itemCount === 1 ? "item" : "items"} will be shared`
+            : "Your saved items will be shared"}
         </p>
       </div>
     </div>

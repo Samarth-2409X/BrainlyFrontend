@@ -28,7 +28,7 @@ export function Dashbord({ isShared = false }: DashbordProps) {
   const [selectedType, setSelectedType] = useState("all");
   const [tags, setTags] = useState<Tag[]>([]); 
 
-  const { contents, setContent } = useContent();
+  const { contents, setContent, refresh } = useContent();
 
   
   const filteredContents = selectedType === "all"
@@ -40,9 +40,9 @@ export function Dashbord({ isShared = false }: DashbordProps) {
     useEffect(() => {
       if (selectedType === "tags") {
         axios
-          .get(`${BACKEND_URL}/api/v1/tags`, {
+          .get<{ tags: Tag[] }>(`${BACKEND_URL}/api/v1/tags`, {
             headers: {
-              Authorization: localStorage.getItem("token"),
+              Authorization: localStorage.getItem("token") || "",
             },
           })
           .then((res) => setTags(res.data.tags))
@@ -60,6 +60,7 @@ export function Dashbord({ isShared = false }: DashbordProps) {
           <CreateContentmodel
             open={modelOpen}
             onClose={() => setModelOpen(false)}
+            onCreated={refresh}
           />
         )}
 
@@ -67,6 +68,7 @@ export function Dashbord({ isShared = false }: DashbordProps) {
           <ShareModal
             isOpen={shareModalOpen}
             onClose={() => setShareModalOpen(false)}
+            itemCount={contents.length}
           />
         )}
 
@@ -115,9 +117,13 @@ export function Dashbord({ isShared = false }: DashbordProps) {
                 title={title}
                 link={link}
                 tags={tags}
-                onDelete={(id) => {
-                  setContent((prev) => prev.filter((c) => c._id !== id));
-                }}
+                onDelete={
+                  isShared
+                    ? undefined
+                    : (id) => {
+                        setContent((prev) => prev.filter((c) => c._id !== id));
+                      }
+                }
               />
             ))}
           </div>

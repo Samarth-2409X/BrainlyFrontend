@@ -14,7 +14,7 @@ export function useTags() {
 
   useEffect(() => {
     axios
-      .get(`${BACKEND_URL}/api/v1/tags`)
+      .get<{ tags: Tag[] }>(`${BACKEND_URL}/api/v1/tags`)
       .then((res) => {
         setTags(res.data.tags);
       })

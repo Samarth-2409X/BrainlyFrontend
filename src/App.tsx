@@ -11,8 +11,6 @@ function App() {
     <Route path="/" element={<LandingPage />}/>
     <Route path="/signup" element={<Signup />}/>
     <Route path="/signin" element={<Signin />}/>
-    <Route path="/dashbord" element={<Dashbord />}/>
-
     <Route path="/dashbord" element={<Dashbord isShared={false} />} />
     <Route path="/share/:hash" element={<Dashbord isShared={true} />} />
 

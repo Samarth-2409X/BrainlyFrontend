@@ -20,19 +20,20 @@ export function Signin() {
     setErrorMessage(""); 
 
     try {
-      const response = await axios.post(BACKEND_URL + "/api/v1/signin", {
-        username,
-        password,
-      });
+      const response = await axios.post<{ token: string }>(
+        BACKEND_URL + "/api/v1/signin",
+        {
+          username,
+          password,
+        }
+      );
 
-      //@ts-ignore
       const jwt = response.data.token;
       localStorage.setItem("token", jwt);
       navigate("/dashbord");
 
-    } catch (error: any) {
-      if (error.response && error.response.status === 403) {
-       
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 403) {
         setErrorMessage("Incorrect username or password.");
       } else {
         setErrorMessage("Something went wrong. Please try again.");
@@ -57,7 +58,7 @@ export function Signin() {
 
         <div>
           <Input referance={usernameRef} placeholder="Username" />
-          <Input referance={passwordRef} placeholder="Password" />
+          <Input referance={passwordRef} placeholder="Password" type="password" />
         </div>
 
         

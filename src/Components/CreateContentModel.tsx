@@ -5,19 +5,31 @@ import { Input } from "./Input";
 import { BACKEND_URL } from "../Config";
 import axios from "axios";
 
-enum ContentType {
-  Youtube = "youtube",
-  Twitter = "twitter",
-  Document = "document",
-  Link = "link",
+const ContentType = {
+  Youtube: "youtube",
+  Twitter: "twitter",
+  Document: "document",
+  Link: "link",
+} as const;
+
+type ContentTypeValue = (typeof ContentType)[keyof typeof ContentType];
+
+interface CreateContentModelProps {
+  open: boolean;
+  onClose: () => void;
+  onCreated?: () => void;
 }
 
-export function CreateContentmodel({ open, onClose }) {
+export function CreateContentmodel({
+  open,
+  onClose,
+  onCreated,
+}: CreateContentModelProps) {
   const titleRef = useRef<HTMLInputElement>(null);
   const linkRef = useRef<HTMLInputElement>(null);
   const tagsRef = useRef<HTMLInputElement>(null);
 
-  const [type, setType] = useState(ContentType.Youtube);
+  const [type, setType] = useState<ContentTypeValue>(ContentType.Youtube);
 
   async function addContent() {
     const title = titleRef.current?.value;
@@ -25,21 +37,27 @@ export function CreateContentmodel({ open, onClose }) {
     const tagsInput = tagsRef.current?.value;
     const tags = tagsInput?.split(",").map((t) => t.trim()).filter(Boolean);
 
-    await axios.post(
-      `${BACKEND_URL}/api/v1/content`,
-      {
-        link,
-        title,
-        type,
-        tags,
-      },
-      {
-        headers: {
-          Authorization: localStorage.getItem("token"),
+    try {
+      await axios.post(
+        `${BACKEND_URL}/api/v1/content`,
+        {
+          link,
+          title,
+          type,
+          tags,
         },
-      }
-    );
-    onClose();
+        {
+          headers: {
+            Authorization: localStorage.getItem("token") || "",
+          },
+        }
+      );
+      onCreated?.();
+      onClose();
+    } catch (error) {
+      console.error("Failed to create content:", error);
+      alert("Failed to create content. Please try again.");
+    }
   }
 
   if (!open) return null; 

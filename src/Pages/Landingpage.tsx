@@ -2,8 +2,8 @@ import { Button } from "../Components/Button";
 import { Logo } from "../Icons/Logo";
 import { motion } from "framer-motion";
 import step1Img from "../Images/1.photo.png";
-import step2Img from "../images/2.photo.png";
-import step3Img from "../images/4.photo.png";
+import step2Img from "../Images/2.photo.png";
+import step3Img from "../Images/4.photo.png";
 import step4Img from "../Images/3.photo.png";
 import heroImg from "../Images/6.photo.png";
 
